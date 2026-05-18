@@ -1,0 +1,12 @@
+extension.vsixmanifest
+.vscode/
+*.code-workspace
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.vsix
+
+# node module
+node_modules/

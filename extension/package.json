@@ -1,0 +1,105 @@
+{
+  "name": "codebase-todo-manager",
+  "displayName": "Codebase Todo Manager",
+  "description": "Per-repo todo tasks with file mentions, priorities, and due dates",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fireab/codebase-todo-manager"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codebaseTodo.addTask",
+        "title": "Todo: Add Task"
+      },
+      {
+        "command": "codebaseTodo.listTasks",
+        "title": "Todo: List Tasks"
+      },
+      {
+        "command": "codebaseTodo.markDone",
+        "title": "Todo: Mark Done"
+      },
+      {
+        "command": "codebaseTodo.refreshTree",
+        "title": "Todo: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codebaseTodo.openTask",
+        "title": "Todo: Open Task"
+      },
+      {
+        "command": "codebaseTodo.deleteTask",
+        "title": "Todo: Delete Task",
+        "icon": "$(trash)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codebaseTodo",
+          "title": "Codebase Todos",
+          "icon": "media/todo-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codebaseTodo": [
+        {
+          "id": "codebaseTodoTree",
+          "name": "Tasks",
+          "icon": "media/todo-icon.svg"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codebaseTodo.addTask",
+          "when": "view == codebaseTodoTree",
+          "group": "navigation"
+        },
+        {
+          "command": "codebaseTodo.refreshTree",
+          "when": "view == codebaseTodoTree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codebaseTodo.deleteTask",
+          "when": "viewItem == task",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "simple-git": "^3.21.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
